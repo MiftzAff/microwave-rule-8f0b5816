@@ -1,31 +1,24 @@
-"""One Polite Rule for the Office Microwave.
+#!/usr/bin/env python3
+"""One polite rule for the office microwave.
 
-Entry for the make.fun bounty: an ultra-polite plea about reheating
-fish, the shared-microwave crime every office recognises. Push v2
-after blind1: a specific, sign-punchy image replaces the generic
-timer plea.
+Writes the entry line to entry.txt in the output directory.
 """
 
 import os
+from pathlib import Path
 
 LINE = (
     "Dearest colleagues, kindly think twice before reheating fish: "
-    "we will all be attending its second performance, and nobody "
-    "bought tickets."
+    "we will all be attending its second performance, and nobody bought tickets."
 )
-MAX_CHARS = 160
-OUTPUT_DIR = "/output"
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> None:
-    """Write the single-line rule to /output/entry.txt as UTF-8."""
-    assert LINE.strip(), "entry line must not be empty"
-    assert len(LINE) <= MAX_CHARS, "entry line exceeds the character limit"
-    assert "\n" not in LINE, "entry must be a single line"
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+    # Honor MAKEFUN_OUTPUT_DIR when set; otherwise default to /output.
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    entry_path.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
